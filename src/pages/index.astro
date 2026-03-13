@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const links = [
+  { label: "GitHub", url: "https://github.com/jorahn" },
+  { label: "LinkedIn", url: "https://linkedin.com/in/jonathan-rahn" },
+  { label: "HuggingFace", url: "https://huggingface.co/jorahn" },
+  { label: "Kaggle", url: "https://kaggle.com/jorahn" },
+];
+
+const projects = [
+  { label: "renraku.ai", url: "https://renraku.ai", desc: "QR tools & tracking" },
+  { label: "jetblack.ai", url: "https://jetblack.ai", desc: "AI agent frontend" },
+];
+---
+
+<BaseLayout title="Jonathan Rahn — jrahn.com">
+  <main class="max-w-lg w-full py-16">
+    <h1 class="font-mono text-2xl font-medium mb-2">Jonathan Rahn</h1>
+    <p class="text-muted mb-8 leading-relaxed">
+      Software engineer & AI researcher. Building tools at the intersection of
+      ML systems and product engineering.
+    </p>
+
+    <section class="mb-8">
+      <h2 class="font-mono text-xs text-accent uppercase tracking-widest mb-3">Projects</h2>
+      <ul class="space-y-2">
+        {projects.map(p => (
+          <li>
+            <a href={p.url} class="group flex items-baseline gap-2">
+              <span class="font-mono text-sm text-white group-hover:text-accent transition-colors">{p.label}</span>
+              <span class="text-muted text-xs">{p.desc}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="font-mono text-xs text-accent uppercase tracking-widest mb-3">Links</h2>
+      <div class="flex flex-wrap gap-4">
+        {links.map(l => (
+          <a
+            href={l.url}
+            class="font-mono text-sm text-muted hover:text-accent transition-colors"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {l.label}
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>
